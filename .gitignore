@@ -1,0 +1,6 @@
+
+# Model/cache files
+third_party/clam_hf_home/
+*.safetensors
+*.bin
+*.ckpt

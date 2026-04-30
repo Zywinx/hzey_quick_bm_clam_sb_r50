@@ -1,0 +1,11 @@
+fold,label,train,val,test
+0,benign,49,6,6
+0,malignant,30,4,4
+1,benign,49,6,6
+1,malignant,30,4,4
+2,benign,49,6,6
+2,malignant,30,4,4
+3,benign,49,6,6
+3,malignant,30,4,4
+4,benign,49,6,6
+4,malignant,30,4,4

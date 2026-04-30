@@ -1,0 +1,12 @@
+item,value
+total_cases,99
+total_slides,99
+benign_cases,61
+benign_slides,61
+malignant_cases,38
+malignant_slides,38
+routine_A_only_slides,76
+A_plus_H_secondary_slides,23
+train_slides_per_fold,79
+val_slides_per_fold,10
+test_slides_per_fold,10

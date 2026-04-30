@@ -1,0 +1,701 @@
+===== PATHS =====
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/dataset_csv/hzey_stage1_aonly_bm.csv EXISTS=True
+/data/xuewz/WSI_PRE/CLAM_0423/data/meta/hzey_stage1_aonly_selected.csv EXISTS=True
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1 EXISTS=True
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/eval_results/EVAL_hzey_stage1_aonly_bm_clam_sb_r50_eval EXISTS=True
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/splits/task_hzey_stage1_aonly_bm_100 EXISTS=True
+/data/xuewz/WSI_PRE/CLAM_0423/logs/hzey_stage1_aonly_train.log EXISTS=True
+/data/xuewz/WSI_PRE/CLAM_0423/logs/hzey_stage1_aonly_eval.log EXISTS=True
+
+===== DATASET SUMMARY =====
+dataset: /data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/dataset_csv/hzey_stage1_aonly_bm.csv
+rows: 99
+cases: 99
+slides: 99
+
+slides by label:
+label
+benign       61
+malignant    38
+Name: slide_id, dtype: int64
+
+cases by label:
+label
+benign       61
+malignant    38
+Name: case_id, dtype: int64
+
+head:
+  case_id              slide_id     label
+ 22-36133       22-36133A01+A02 malignant
+ 23-01260       23-01260A03+A04 malignant
+ 23-09387           23-09387A01 malignant
+ 23-12172       23-12172A03+A04 malignant
+ 23-48187       23-48187A01+A02 malignant
+ 23-65568       23-65568A07+A08 malignant
+F21-01306 F21-01306A01+H01[重切2] malignant
+F21-05091          F21-05091A01 malignant
+F21-05991          F21-05991A01 malignant
+F21-06257          F21-06257A01 malignant
+F21-06724          F21-06724A01 malignant
+F22-00471     F22-00471A01[重切1] malignant
+F22-03264      F22-03264A01+A02 malignant
+F22-05268          F22-05268A01 malignant
+F22-05516          F22-05516A01 malignant
+F22-05589      F22-05589A01+A02 malignant
+F22-05933      F22-05933A01+H01 malignant
+F22-06001      F22-06001A01+H01 malignant
+F23-00306          F23-00306A01    benign
+F23-00338      F23-00338A01+H01    benign
+
+===== SELECTED SLIDE AUDIT SUMMARY =====
+selected: /data/xuewz/WSI_PRE/CLAM_0423/data/meta/hzey_stage1_aonly_selected.csv
+rows: 99
+cases: 99
+slides: 99
+
+selection_category:
+selection_category
+routine_A_only        76
+A_plus_H_secondary    23
+Name: count, dtype: int64
+
+feature_done:
+feature_done
+True     89
+False    10
+Name: count, dtype: int64
+
+label counts:
+label
+benign       61
+malignant    38
+Name: slide_id, dtype: int64
+
+head:
+    label   case_id              slide_id selection_category  feature_done  patch_done                orig_filename
+malignant  22-36133       22-36133A01+A02     routine_A_only          True        True       22-36133A01+A02,程.sdpc
+malignant  23-01260       23-01260A03+A04     routine_A_only          True        True         23-01260A03+A04.sdpc
+malignant  23-09387           23-09387A01     routine_A_only          True        True             23-09387A01.sdpc
+malignant  23-12172       23-12172A03+A04     routine_A_only          True        True         23-12172A03+A04.sdpc
+malignant  23-48187       23-48187A01+A02     routine_A_only          True        True         23-48187A01+A02.sdpc
+malignant  23-65568       23-65568A07+A08     routine_A_only          True        True         23-65568A07+A08.sdpc
+malignant F21-01306 F21-01306A01+H01[重切2] A_plus_H_secondary          True        True F21-01306A01+H01[重切2],刘.sdpc
+malignant F21-05091          F21-05091A01     routine_A_only          True        True            F21-05091A01.sdpc
+malignant F21-05991          F21-05991A01     routine_A_only          True        True            F21-05991A01.sdpc
+malignant F21-06257          F21-06257A01     routine_A_only          True        True            F21-06257A01.sdpc
+malignant F21-06724          F21-06724A01     routine_A_only          True        True            F21-06724A01.sdpc
+malignant F22-00471     F22-00471A01[重切1]     routine_A_only          True        True       F22-00471A01[重切1].sdpc
+malignant F22-03264      F22-03264A01+A02     routine_A_only          True        True      F22-03264A01+A02,刘.sdpc
+malignant F22-05268          F22-05268A01     routine_A_only          True        True            F22-05268A01.sdpc
+malignant F22-05516          F22-05516A01     routine_A_only          True        True            F22-05516A01.sdpc
+malignant F22-05589      F22-05589A01+A02     routine_A_only          True        True        F22-05589A01+A02.sdpc
+malignant F22-05933      F22-05933A01+H01 A_plus_H_secondary          True        True        F22-05933A01+H01.sdpc
+malignant F22-06001      F22-06001A01+H01 A_plus_H_secondary          True        True        F22-06001A01+H01.sdpc
+   benign F23-00306          F23-00306A01     routine_A_only          True        True            F23-00306A01.sdpc
+   benign F23-00338      F23-00338A01+H01 A_plus_H_secondary          True        True        F23-00338A01+H01.sdpc
+   benign F23-00443          F23-00443A01     routine_A_only          True        True            F23-00443A01.sdpc
+malignant F23-00599      F23-00599A01+H01 A_plus_H_secondary          True        True        F23-00599A01+H01.sdpc
+   benign F23-00806          F23-00806A01     routine_A_only          True        True            F23-00806A01.sdpc
+malignant F23-00857      F23-00857A01+H01 A_plus_H_secondary          True        True        F23-00857A01+H01.sdpc
+malignant F23-01076      F23-01076A01+H01 A_plus_H_secondary          True        True        F23-01076A01+H01.sdpc
+   benign F23-01286      F23-01286A01+H01 A_plus_H_secondary          True        True        F23-01286A01+H01.sdpc
+   benign F23-01337          F23-01337A01     routine_A_only          True        True            F23-01337A01.sdpc
+   benign F23-01398      F23-01398A01+H01 A_plus_H_secondary          True        True        F23-01398A01+H01.sdpc
+   benign F23-01430      F23-01430A01+A02     routine_A_only          True        True        F23-01430A01+A02.sdpc
+   benign F23-01506      F23-01506A01+H01 A_plus_H_secondary          True        True        F23-01506A01+H01.sdpc
+   benign F23-01509      F23-01509A01+H01 A_plus_H_secondary          True        True        F23-01509A01+H01.sdpc
+malignant F23-01800      F23-01800A01+H01 A_plus_H_secondary          True        True        F23-01800A01+H01.sdpc
+   benign F23-01910      F23-01910A01+H01 A_plus_H_secondary          True        True        F23-01910A01+H01.sdpc
+   benign F23-02057          F23-02057A01     routine_A_only          True        True            F23-02057A01.sdpc
+   benign F23-02068          F23-02068A01     routine_A_only          True        True            F23-02068A01.sdpc
+   benign F23-02083      F23-02083A01+H01 A_plus_H_secondary          True        True        F23-02083A01+H01.sdpc
+malignant F23-02094      F23-02094A01+A02     routine_A_only          True        True        F23-02094A01+A02.sdpc
+   benign F23-02367      F23-02367A01+H01 A_plus_H_secondary          True        True        F23-02367A01+H01.sdpc
+malignant F23-02462          F23-02462A01     routine_A_only          True        True            F23-02462A01.sdpc
+   benign F23-02726          F23-02726A01     routine_A_only          True        True            F23-02726A01.sdpc
+
+===== SPLIT DESCRIPTORS =====
+
+--- /data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/splits/task_hzey_stage1_aonly_bm_100/splits_0_descriptor.csv ---
+Unnamed: 0  train  val  test
+    benign     49    6     6
+ malignant     30    4     4
+
+--- /data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/splits/task_hzey_stage1_aonly_bm_100/splits_1_descriptor.csv ---
+Unnamed: 0  train  val  test
+    benign     49    6     6
+ malignant     30    4     4
+
+--- /data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/splits/task_hzey_stage1_aonly_bm_100/splits_2_descriptor.csv ---
+Unnamed: 0  train  val  test
+    benign     49    6     6
+ malignant     30    4     4
+
+--- /data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/splits/task_hzey_stage1_aonly_bm_100/splits_3_descriptor.csv ---
+Unnamed: 0  train  val  test
+    benign     49    6     6
+ malignant     30    4     4
+
+--- /data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/splits/task_hzey_stage1_aonly_bm_100/splits_4_descriptor.csv ---
+Unnamed: 0  train  val  test
+    benign     49    6     6
+ malignant     30    4     4
+
+--- splits_0.csv sizes ---
+train 79
+val 10
+test 10
+
+--- splits_1.csv sizes ---
+train 79
+val 10
+test 10
+
+--- splits_2.csv sizes ---
+train 79
+val 10
+test 10
+
+--- splits_3.csv sizes ---
+train 79
+val 10
+test 10
+
+--- splits_4.csv sizes ---
+train 79
+val 10
+test 10
+
+===== TRAIN SUMMARY =====
+path: /data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/summary.csv
+ Unnamed: 0  folds  test_auc  val_auc  test_acc  val_acc
+          0      0  0.750000 0.791667       0.8      0.9
+          1      1  0.708333 0.875000       0.5      0.8
+          2      2  0.583333 0.875000       0.6      0.8
+          3      3  0.875000 0.750000       0.6      0.8
+          4      4  0.833333 0.708333       0.8      0.7
+test_auc: mean=0.7500, std=0.1021, min=0.5833, max=0.8750
+val_auc: mean=0.8000, std=0.0667, min=0.7083, max=0.8750
+test_acc: mean=0.6600, std=0.1200, min=0.5000, max=0.8000
+val_acc: mean=0.8000, std=0.0632, min=0.7000, max=0.9000
+
+===== EVAL SUMMARY =====
+path: /data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/eval_results/EVAL_hzey_stage1_aonly_bm_clam_sb_r50_eval/summary.csv
+ Unnamed: 0  folds  test_auc  test_acc
+          0      0  0.750000       0.8
+          1      1  0.708333       0.5
+          2      2  0.583333       0.6
+          3      3  0.875000       0.6
+          4      4  0.833333       0.8
+test_auc: mean=0.7500, std=0.1021, min=0.5833, max=0.8750
+test_acc: mean=0.6600, std=0.1200, min=0.5000, max=0.8000
+
+===== EVAL FOLD PREDICTIONS =====
+
+--- fold_0.csv ---
+shape: (10, 6)
+        slide_id   Y  Y_hat      p_0      p_1  fold
+     23-09387A01 1.0    1.0 0.430035 0.569965     0
+F23-01076A01+H01 1.0    1.0 0.136030 0.863970     0
+    F23-04874A01 0.0    0.0 0.531986 0.468014     0
+    F24-00037A01 0.0    0.0 0.661306 0.338694     0
+    F24-01046A01 1.0    1.0 0.330155 0.669845     0
+    F24-02421A01 1.0    1.0 0.429541 0.570459     0
+    F24-02775A01 0.0    0.0 0.886367 0.113633     0
+    F24-03501A01 0.0    1.0 0.244358 0.755642     0
+    F24-03514A01 0.0    0.0 0.630839 0.369162     0
+    F24-03937A01 0.0    1.0 0.279537 0.720463     0
+
+--- fold_1.csv ---
+shape: (10, 6)
+         slide_id   Y  Y_hat      p_0      p_1  fold
+F22-00471A01[重切1] 1.0    1.0 0.333774 0.666226     1
+ F22-05933A01+H01 1.0    1.0 0.245141 0.754858     1
+ F23-00338A01+H01 0.0    0.0 0.881415 0.118585     1
+ F23-00857A01+H01 1.0    0.0 0.790190 0.209810     1
+ F23-01910A01+H01 0.0    0.0 0.569117 0.430883     1
+     F23-04615A01 0.0    1.0 0.482550 0.517450     1
+     F24-02480A01 0.0    1.0 0.443666 0.556334     1
+ F24-03483A01+A02 1.0    0.0 0.517638 0.482362     1
+     F24-03637A01 0.0    0.0 0.867449 0.132551     1
+     F24-05463A01 0.0    1.0 0.466646 0.533354     1
+
+--- fold_2.csv ---
+shape: (10, 6)
+        slide_id   Y  Y_hat      p_0      p_1  fold
+ 22-36133A01+A02 1.0    1.0 0.471033 0.528967     2
+     23-09387A01 1.0    1.0 0.197868 0.802132     2
+ 23-48187A01+A02 1.0    1.0 0.123508 0.876492     2
+    F23-00806A01 0.0    0.0 0.606212 0.393788     2
+F23-02083A01+H01 0.0    1.0 0.220236 0.779764     2
+F23-03278A01+H01 0.0    0.0 0.664887 0.335113     2
+F23-03684A01+H01 0.0    1.0 0.176328 0.823672     2
+    F24-02917A01 1.0    0.0 0.624897 0.375103     2
+    F24-03508A01 0.0    0.0 0.886735 0.113265     2
+    F24-03937A01 0.0    1.0 0.105089 0.894911     2
+
+--- fold_3.csv ---
+shape: (10, 6)
+        slide_id   Y  Y_hat      p_0      p_1  fold
+    F22-05516A01 1.0    0.0 0.551957 0.448043     3
+F23-01398A01+H01 0.0    0.0 0.555630 0.444370     3
+F23-02094A01+A02 1.0    0.0 0.544583 0.455417     3
+    F23-03369A01 1.0    0.0 0.506837 0.493163     3
+    F24-01554A01 0.0    0.0 0.774502 0.225498     3
+    F24-02480A01 0.0    1.0 0.441406 0.558594     3
+    F24-03484A01 0.0    0.0 0.819072 0.180928     3
+    F24-04100A01 0.0    0.0 0.802596 0.197404     3
+    F24-04890A01 0.0    0.0 0.775052 0.224948     3
+    F24-07192A01 1.0    1.0 0.431984 0.568016     3
+
+--- fold_4.csv ---
+shape: (10, 6)
+        slide_id   Y  Y_hat      p_0      p_1  fold
+ 23-48187A01+A02 1.0    1.0 0.166221 0.833779     4
+ 23-65568A07+A08 1.0    1.0 0.470906 0.529094     4
+    F21-05991A01 1.0    0.0 0.612828 0.387172     4
+F23-01509A01+H01 0.0    0.0 0.795845 0.204155     4
+    F23-02068A01 0.0    0.0 0.882533 0.117467     4
+    F23-02999A01 0.0    0.0 0.652054 0.347946     4
+    F24-00265A01 0.0    0.0 0.852633 0.147367     4
+F24-02124A01+H01 0.0    0.0 0.588295 0.411705     4
+    F24-02761A01 1.0    0.0 0.716800 0.283200     4
+    F24-03514A01 0.0    0.0 0.705974 0.294026     4
+
+===== COMBINED PREDICTION SUMMARY =====
+n: 50
+folds: [np.int64(0), np.int64(1), np.int64(2), np.int64(3), np.int64(4)]
+
+Y counts:
+Y
+0.0    30
+1.0    20
+Name: count, dtype: int64
+
+Y_hat counts:
+Y_hat
+0.0    29
+1.0    21
+Name: count, dtype: int64
+
+confusion counts, rows=true Y, cols=pred Y_hat:
+Y_hat  0.0  1.0
+Y              
+0.0     21    9
+1.0      8   12
+
+p_1 summary:
+count    50.000000
+mean      0.462355
+std       0.231013
+min       0.113265
+25%       0.285907
+50%       0.451730
+75%       0.570336
+max       0.894911
+Name: p_1, dtype: float64
+
+lowest p_1:
+        slide_id   Y  Y_hat      p_0      p_1  fold
+    F24-03508A01 0.0    0.0 0.886735 0.113265     2
+    F24-02775A01 0.0    0.0 0.886367 0.113633     0
+    F23-02068A01 0.0    0.0 0.882533 0.117467     4
+F23-00338A01+H01 0.0    0.0 0.881415 0.118585     1
+    F24-03637A01 0.0    0.0 0.867449 0.132551     1
+    F24-00265A01 0.0    0.0 0.852633 0.147367     4
+    F24-03484A01 0.0    0.0 0.819072 0.180928     3
+    F24-04100A01 0.0    0.0 0.802596 0.197404     3
+F23-01509A01+H01 0.0    0.0 0.795845 0.204155     4
+F23-00857A01+H01 1.0    0.0 0.790190 0.209810     1
+
+highest p_1:
+        slide_id   Y  Y_hat      p_0      p_1  fold
+    F24-03937A01 0.0    1.0 0.105089 0.894911     2
+ 23-48187A01+A02 1.0    1.0 0.123508 0.876492     2
+F23-01076A01+H01 1.0    1.0 0.136030 0.863970     0
+ 23-48187A01+A02 1.0    1.0 0.166221 0.833779     4
+F23-03684A01+H01 0.0    1.0 0.176328 0.823672     2
+     23-09387A01 1.0    1.0 0.197868 0.802132     2
+F23-02083A01+H01 0.0    1.0 0.220236 0.779764     2
+    F24-03501A01 0.0    1.0 0.244358 0.755642     0
+F22-05933A01+H01 1.0    1.0 0.245141 0.754858     1
+    F24-03937A01 0.0    1.0 0.279537 0.720463     0
+
+per-fold class recall:
+fold 0
+  class 0.0 n= 6 recall= 0.6667
+  class 1.0 n= 4 recall= 1.0
+fold 1
+  class 0.0 n= 6 recall= 0.5
+  class 1.0 n= 4 recall= 0.5
+fold 2
+  class 0.0 n= 6 recall= 0.5
+  class 1.0 n= 4 recall= 0.75
+fold 3
+  class 0.0 n= 6 recall= 0.8333
+  class 1.0 n= 4 recall= 0.25
+fold 4
+  class 0.0 n= 6 recall= 1.0
+  class 1.0 n= 4 recall= 0.5
+
+===== TRAIN LOG TAIL =====
+class 1: acc 0.75, correct 3/4
+EarlyStopping counter: 10 out of 20
+
+
+batch 19, loss: 0.8753, instance_loss: 0.0015, weighted_loss: 0.6131, label: 1, bag_size: 208071
+batch 39, loss: 0.0793, instance_loss: 0.0022, weighted_loss: 0.0562, label: 0, bag_size: 265486
+batch 59, loss: 0.0897, instance_loss: 0.0332, weighted_loss: 0.0727, label: 1, bag_size: 228360
+
+
+class 0 clustering acc 1.0: correct 632/632
+class 1 clustering acc 1.0: correct 632/632
+Epoch: 42, train_loss: 0.3619, train_clustering_loss:  0.0130, train_error: 0.1392
+class 0: acc 0.8235294117647058, correct 28/34
+class 1: acc 0.8888888888888888, correct 40/45
+
+Val Set, val_loss: 0.6942, val_error: 0.4000, auc: 0.7917
+class 0 clustering acc 1.0: correct 80/80
+class 1 clustering acc 0.8: correct 64/80
+class 0: acc 0.3333333333333333, correct 2/6
+class 1: acc 1.0, correct 4/4
+EarlyStopping counter: 11 out of 20
+
+
+batch 19, loss: 0.1209, instance_loss: 0.0257, weighted_loss: 0.0923, label: 1, bag_size: 357686
+batch 39, loss: 0.0748, instance_loss: 0.0020, weighted_loss: 0.0529, label: 1, bag_size: 266219
+batch 59, loss: 0.0732, instance_loss: 0.0291, weighted_loss: 0.0600, label: 1, bag_size: 168257
+
+
+class 0 clustering acc 1.0: correct 632/632
+class 1 clustering acc 1.0: correct 632/632
+Epoch: 43, train_loss: 0.3623, train_clustering_loss:  0.0164, train_error: 0.1646
+class 0: acc 0.7575757575757576, correct 25/33
+class 1: acc 0.8913043478260869, correct 41/46
+
+Val Set, val_loss: 0.7344, val_error: 0.4000, auc: 0.7083
+class 0 clustering acc 1.0: correct 80/80
+class 1 clustering acc 0.9875: correct 79/80
+class 0: acc 0.5, correct 3/6
+class 1: acc 0.75, correct 3/4
+EarlyStopping counter: 12 out of 20
+
+
+batch 19, loss: 0.2723, instance_loss: 0.0205, weighted_loss: 0.1968, label: 1, bag_size: 119639
+batch 39, loss: 0.3657, instance_loss: 0.0141, weighted_loss: 0.2602, label: 1, bag_size: 189159
+batch 59, loss: 0.0941, instance_loss: 0.0051, weighted_loss: 0.0674, label: 0, bag_size: 232867
+
+
+class 0 clustering acc 1.0: correct 632/632
+class 1 clustering acc 1.0: correct 632/632
+Epoch: 44, train_loss: 0.3174, train_clustering_loss:  0.0107, train_error: 0.1392
+class 0: acc 0.8536585365853658, correct 35/41
+class 1: acc 0.868421052631579, correct 33/38
+
+Val Set, val_loss: 0.7646, val_error: 0.4000, auc: 0.6667
+class 0 clustering acc 1.0: correct 80/80
+class 1 clustering acc 0.975: correct 78/80
+class 0: acc 0.5, correct 3/6
+class 1: acc 0.75, correct 3/4
+EarlyStopping counter: 13 out of 20
+
+
+batch 19, loss: 0.0961, instance_loss: 0.0018, weighted_loss: 0.0678, label: 1, bag_size: 280246
+batch 39, loss: 0.3161, instance_loss: 0.0071, weighted_loss: 0.2234, label: 0, bag_size: 206954
+batch 59, loss: 0.0714, instance_loss: 0.0034, weighted_loss: 0.0510, label: 1, bag_size: 306040
+
+
+class 0 clustering acc 1.0: correct 632/632
+class 1 clustering acc 1.0: correct 632/632
+Epoch: 45, train_loss: 0.4716, train_clustering_loss:  0.0081, train_error: 0.2278
+class 0: acc 0.7906976744186046, correct 34/43
+class 1: acc 0.75, correct 27/36
+
+Val Set, val_loss: 0.7985, val_error: 0.3000, auc: 0.6250
+class 0 clustering acc 1.0: correct 80/80
+class 1 clustering acc 0.9625: correct 77/80
+class 0: acc 0.5, correct 3/6
+class 1: acc 1.0, correct 4/4
+EarlyStopping counter: 14 out of 20
+
+
+batch 19, loss: 0.1799, instance_loss: 0.0047, weighted_loss: 0.1273, label: 1, bag_size: 306040
+batch 39, loss: 0.7519, instance_loss: 0.0125, weighted_loss: 0.5300, label: 0, bag_size: 109537
+batch 59, loss: 0.3542, instance_loss: 0.0038, weighted_loss: 0.2491, label: 1, bag_size: 220561
+
+
+class 0 clustering acc 1.0: correct 632/632
+class 1 clustering acc 1.0: correct 632/632
+Epoch: 46, train_loss: 0.4093, train_clustering_loss:  0.0135, train_error: 0.1646
+class 0: acc 0.8333333333333334, correct 35/42
+class 1: acc 0.8378378378378378, correct 31/37
+
+Val Set, val_loss: 0.7359, val_error: 0.3000, auc: 0.6250
+class 0 clustering acc 1.0: correct 80/80
+class 1 clustering acc 0.9125: correct 73/80
+class 0: acc 0.6666666666666666, correct 4/6
+class 1: acc 0.75, correct 3/4
+EarlyStopping counter: 15 out of 20
+
+
+batch 19, loss: 0.0533, instance_loss: 0.0049, weighted_loss: 0.0388, label: 0, bag_size: 202740
+batch 39, loss: 0.1997, instance_loss: 0.0052, weighted_loss: 0.1414, label: 0, bag_size: 99318
+batch 59, loss: 0.0708, instance_loss: 0.0102, weighted_loss: 0.0526, label: 0, bag_size: 222410
+
+
+class 0 clustering acc 1.0: correct 632/632
+class 1 clustering acc 1.0: correct 632/632
+Epoch: 47, train_loss: 0.3630, train_clustering_loss:  0.0164, train_error: 0.1772
+class 0: acc 0.8372093023255814, correct 36/43
+class 1: acc 0.8055555555555556, correct 29/36
+
+Val Set, val_loss: 0.7371, val_error: 0.3000, auc: 0.7917
+class 0 clustering acc 1.0: correct 80/80
+class 1 clustering acc 0.875: correct 70/80
+class 0: acc 0.5, correct 3/6
+class 1: acc 1.0, correct 4/4
+EarlyStopping counter: 16 out of 20
+
+
+batch 19, loss: 0.0493, instance_loss: 0.0169, weighted_loss: 0.0396, label: 1, bag_size: 107950
+batch 39, loss: 0.4380, instance_loss: 0.0028, weighted_loss: 0.3074, label: 0, bag_size: 244459
+batch 59, loss: 0.1496, instance_loss: 0.0016, weighted_loss: 0.1052, label: 0, bag_size: 178533
+
+
+class 0 clustering acc 1.0: correct 632/632
+class 1 clustering acc 1.0: correct 632/632
+Epoch: 48, train_loss: 0.3771, train_clustering_loss:  0.0093, train_error: 0.1266
+class 0: acc 0.8947368421052632, correct 34/38
+class 1: acc 0.8536585365853658, correct 35/41
+
+Val Set, val_loss: 0.8700, val_error: 0.4000, auc: 0.6250
+class 0 clustering acc 1.0: correct 80/80
+class 1 clustering acc 0.9125: correct 73/80
+class 0: acc 0.5, correct 3/6
+class 1: acc 0.75, correct 3/4
+EarlyStopping counter: 17 out of 20
+
+
+batch 19, loss: 0.0881, instance_loss: 0.0052, weighted_loss: 0.0632, label: 1, bag_size: 168257
+batch 39, loss: 0.1733, instance_loss: 0.0026, weighted_loss: 0.1220, label: 0, bag_size: 228201
+batch 59, loss: 0.5345, instance_loss: 0.0021, weighted_loss: 0.3748, label: 1, bag_size: 131051
+
+
+class 0 clustering acc 1.0: correct 632/632
+class 1 clustering acc 1.0: correct 632/632
+Epoch: 49, train_loss: 0.4108, train_clustering_loss:  0.0100, train_error: 0.1899
+class 0: acc 0.8541666666666666, correct 41/48
+class 1: acc 0.7419354838709677, correct 23/31
+
+Val Set, val_loss: 0.6709, val_error: 0.4000, auc: 0.7083
+class 0 clustering acc 1.0: correct 80/80
+class 1 clustering acc 0.8875: correct 71/80
+class 0: acc 0.5, correct 3/6
+class 1: acc 0.75, correct 3/4
+EarlyStopping counter: 18 out of 20
+Val error: 0.3000, ROC AUC: 0.7083
+Test error: 0.2000, ROC AUC: 0.8333
+class 0: acc 1.0, correct 6/6
+class 1: acc 0.5, correct 2/4
+finished!
+end script
+
+===== EVAL LOG TAIL =====
+Name: count, dtype: int64
+Patient-LVL; Number of samples registered in class 0: 61
+Slide-LVL; Number of samples registered in class 0: 61
+Patient-LVL; Number of samples registered in class 1: 38
+Slide-LVL; Number of samples registered in class 1: 38
+Init Model
+CLAM_SB(
+  (attention_net): Sequential(
+    (0): Linear(in_features=1024, out_features=512, bias=True)
+    (1): ReLU()
+    (2): Dropout(p=0.25, inplace=False)
+    (3): Attn_Net_Gated(
+      (attention_a): Sequential(
+        (0): Linear(in_features=512, out_features=256, bias=True)
+        (1): Tanh()
+        (2): Dropout(p=0.25, inplace=False)
+      )
+      (attention_b): Sequential(
+        (0): Linear(in_features=512, out_features=256, bias=True)
+        (1): Sigmoid()
+        (2): Dropout(p=0.25, inplace=False)
+      )
+      (attention_c): Linear(in_features=256, out_features=1, bias=True)
+    )
+  )
+  (classifiers): Linear(in_features=512, out_features=2, bias=True)
+  (instance_classifiers): ModuleList(
+    (0-1): 2 x Linear(in_features=512, out_features=2, bias=True)
+  )
+  (instance_loss_fn): CrossEntropyLoss()
+)
+Total number of parameters: 790791
+Total number of trainable parameters: 790791
+Init Loaders
+test_error:  0.2
+auc:  0.7500000000000001
+Init Model
+CLAM_SB(
+  (attention_net): Sequential(
+    (0): Linear(in_features=1024, out_features=512, bias=True)
+    (1): ReLU()
+    (2): Dropout(p=0.25, inplace=False)
+    (3): Attn_Net_Gated(
+      (attention_a): Sequential(
+        (0): Linear(in_features=512, out_features=256, bias=True)
+        (1): Tanh()
+        (2): Dropout(p=0.25, inplace=False)
+      )
+      (attention_b): Sequential(
+        (0): Linear(in_features=512, out_features=256, bias=True)
+        (1): Sigmoid()
+        (2): Dropout(p=0.25, inplace=False)
+      )
+      (attention_c): Linear(in_features=256, out_features=1, bias=True)
+    )
+  )
+  (classifiers): Linear(in_features=512, out_features=2, bias=True)
+  (instance_classifiers): ModuleList(
+    (0-1): 2 x Linear(in_features=512, out_features=2, bias=True)
+  )
+  (instance_loss_fn): CrossEntropyLoss()
+)
+Total number of parameters: 790791
+Total number of trainable parameters: 790791
+Init Loaders
+test_error:  0.5
+auc:  0.7083333333333334
+Init Model
+CLAM_SB(
+  (attention_net): Sequential(
+    (0): Linear(in_features=1024, out_features=512, bias=True)
+    (1): ReLU()
+    (2): Dropout(p=0.25, inplace=False)
+    (3): Attn_Net_Gated(
+      (attention_a): Sequential(
+        (0): Linear(in_features=512, out_features=256, bias=True)
+        (1): Tanh()
+        (2): Dropout(p=0.25, inplace=False)
+      )
+      (attention_b): Sequential(
+        (0): Linear(in_features=512, out_features=256, bias=True)
+        (1): Sigmoid()
+        (2): Dropout(p=0.25, inplace=False)
+      )
+      (attention_c): Linear(in_features=256, out_features=1, bias=True)
+    )
+  )
+  (classifiers): Linear(in_features=512, out_features=2, bias=True)
+  (instance_classifiers): ModuleList(
+    (0-1): 2 x Linear(in_features=512, out_features=2, bias=True)
+  )
+  (instance_loss_fn): CrossEntropyLoss()
+)
+Total number of parameters: 790791
+Total number of trainable parameters: 790791
+Init Loaders
+test_error:  0.4
+auc:  0.5833333333333334
+Init Model
+CLAM_SB(
+  (attention_net): Sequential(
+    (0): Linear(in_features=1024, out_features=512, bias=True)
+    (1): ReLU()
+    (2): Dropout(p=0.25, inplace=False)
+    (3): Attn_Net_Gated(
+      (attention_a): Sequential(
+        (0): Linear(in_features=512, out_features=256, bias=True)
+        (1): Tanh()
+        (2): Dropout(p=0.25, inplace=False)
+      )
+      (attention_b): Sequential(
+        (0): Linear(in_features=512, out_features=256, bias=True)
+        (1): Sigmoid()
+        (2): Dropout(p=0.25, inplace=False)
+      )
+      (attention_c): Linear(in_features=256, out_features=1, bias=True)
+    )
+  )
+  (classifiers): Linear(in_features=512, out_features=2, bias=True)
+  (instance_classifiers): ModuleList(
+    (0-1): 2 x Linear(in_features=512, out_features=2, bias=True)
+  )
+  (instance_loss_fn): CrossEntropyLoss()
+)
+Total number of parameters: 790791
+Total number of trainable parameters: 790791
+Init Loaders
+test_error:  0.4
+auc:  0.875
+Init Model
+CLAM_SB(
+  (attention_net): Sequential(
+    (0): Linear(in_features=1024, out_features=512, bias=True)
+    (1): ReLU()
+    (2): Dropout(p=0.25, inplace=False)
+    (3): Attn_Net_Gated(
+      (attention_a): Sequential(
+        (0): Linear(in_features=512, out_features=256, bias=True)
+        (1): Tanh()
+        (2): Dropout(p=0.25, inplace=False)
+      )
+      (attention_b): Sequential(
+        (0): Linear(in_features=512, out_features=256, bias=True)
+        (1): Sigmoid()
+        (2): Dropout(p=0.25, inplace=False)
+      )
+      (attention_c): Linear(in_features=256, out_features=1, bias=True)
+    )
+  )
+  (classifiers): Linear(in_features=512, out_features=2, bias=True)
+  (instance_classifiers): ModuleList(
+    (0-1): 2 x Linear(in_features=512, out_features=2, bias=True)
+  )
+  (instance_loss_fn): CrossEntropyLoss()
+)
+Total number of parameters: 790791
+Total number of trainable parameters: 790791
+Init Loaders
+test_error:  0.2
+auc:  0.8333333333333333
+
+===== RESULT FILE LIST =====
+
+--- /data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1 ---
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/0/events.out.tfevents.1777462329.eipc83
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/0/events.out.tfevents.1777462506.eipc83
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/0/events.out.tfevents.1777463053.eipc83
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/1/events.out.tfevents.1777465389.eipc83
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/2/events.out.tfevents.1777467587.eipc83
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/3/events.out.tfevents.1777469658.eipc83
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/4/events.out.tfevents.1777471586.eipc83
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/experiment_hzey_stage1_aonly_bm_clam_sb_r50.txt
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/s_0_checkpoint.pt
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/s_1_checkpoint.pt
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/s_2_checkpoint.pt
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/s_3_checkpoint.pt
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/s_4_checkpoint.pt
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/split_0_results.pkl
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/split_1_results.pkl
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/split_2_results.pkl
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/split_3_results.pkl
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/split_4_results.pkl
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/splits_0.csv
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/splits_1.csv
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/splits_2.csv
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/splits_3.csv
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/splits_4.csv
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/results/hzey_stage1_aonly_bm_clam_sb_r50_s1/summary.csv
+
+--- /data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/eval_results/EVAL_hzey_stage1_aonly_bm_clam_sb_r50_eval ---
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/eval_results/EVAL_hzey_stage1_aonly_bm_clam_sb_r50_eval/eval_experiment_hzey_stage1_aonly_bm_clam_sb_r50_eval.txt
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/eval_results/EVAL_hzey_stage1_aonly_bm_clam_sb_r50_eval/fold_0.csv
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/eval_results/EVAL_hzey_stage1_aonly_bm_clam_sb_r50_eval/fold_1.csv
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/eval_results/EVAL_hzey_stage1_aonly_bm_clam_sb_r50_eval/fold_2.csv
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/eval_results/EVAL_hzey_stage1_aonly_bm_clam_sb_r50_eval/fold_3.csv
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/eval_results/EVAL_hzey_stage1_aonly_bm_clam_sb_r50_eval/fold_4.csv
+/data/xuewz/WSI_PRE/CLAM_0423/code/CLAM/eval_results/EVAL_hzey_stage1_aonly_bm_clam_sb_r50_eval/summary.csv
